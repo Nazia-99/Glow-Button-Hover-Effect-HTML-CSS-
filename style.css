@@ -1,0 +1,59 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0e0e0e;
+}
+.glow-btn{
+    position: relative;
+    padding: 1em 2.5em;
+    font-size: 17px;
+    background-color: transparent;
+    color: #fff;
+    border: 3px solid transparent;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.5s ease;
+    background-clip: padding-box;
+    overflow: hidden;
+}
+.glow-btn::before,
+.glow-btn::after{
+    content: '';
+    position: absolute;
+    width: 90%;
+    height: 40%;
+    background: linear-gradient(90deg, #ff5f6d, #ffc371);
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50px;
+    z-index: -1;
+    transition: 0.6s ease;
+}
+.glow-btn::before{
+    top: -12px;
+}
+.glow-btn::after{
+    bottom: -12px;
+}
+.glow-btn:hover::before{
+    transform: translateX(-50%) rotateX(90deg);
+}
+.glow-btn:hover::after{
+    transform: translateX(-50%) rotateX(-90deg);
+}
+.glow-btn:hover{
+    border-color: #ffc371;
+    box-shadow: 0 0 20px #ffc371, 0 0 40px #ff5f6d;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #ff5f6d, #ffc371);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
